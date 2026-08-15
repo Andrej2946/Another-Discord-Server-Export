@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aspirants Universe Unite — introductory</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #313338; color: #dbdee1; font-family: "gg sans", "Noto Sans", Arial, sans-serif; }
+    .channel-header { height: 49px; display: flex; align-items: center; gap: 9px; padding: 0 16px; border-bottom: 1px solid #1f2023; box-shadow: 0 1px 2px rgba(0,0,0,.16); font-weight: 600; }
+    .forum-icon { color: #b5bac1; font-size: 21px; }
+    .channel-name { color: #f2f3f5; }
+    .channel-description { color: #949ba4; font-size: 13px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    main { max-width: 1020px; margin: 0 auto; padding: 32px 24px 48px; }
+    .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
+    .search { flex: 1; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border: 1px solid #1e1f22; border-radius: 10px; background: #1e1f22; color: #949ba4; font-size: 16px; }
+    .search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #dbdee1; font: inherit; }
+    .search input::placeholder { color: #949ba4; }
+    .new-post { height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #5865f2; color: white; font: inherit; font-weight: 600; cursor: default; }
+    .sort { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px; margin-bottom: 20px; border: 1px solid #4e5058; border-radius: 19px; color: #b5bac1; background: #2b2d31; font-size: 14px; }
+    #threadList { display: grid; gap: 12px; }
+    .thread-card { width: 100%; padding: 19px 20px; border: 1px solid #3f4147; border-radius: 12px; color: #dbdee1; background: #2b2d31; text-align: left; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+    .thread-card:hover { background: #35373c; border-color: #4e5058; }
+    .thread-card strong { display: block; margin-bottom: 9px; color: #f2f3f5; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .thread-meta { color: #949ba4; font-size: 13px; }
+    .empty-forum { border: 1px solid #3f4147; border-radius: 12px; background: #2b2d31; padding: 44px 28px; text-align: center; }
+    .empty-icon { width: 52px; height: 52px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 16px; background: #3f4147; color: #b5bac1; font-size: 27px; }
+    h1 { margin: 0 0 8px; color: #f2f3f5; font-size: 20px; }
+    p { max-width: 480px; margin: 0 auto; color: #949ba4; line-height: 1.5; font-size: 14px; }
+    @media (max-width: 600px) { main { padding: 20px 14px; } .channel-description { display: none; } .new-post { padding: 0 11px; } }
+  </style>
+</head>
+<body>
+  <header class="channel-header">
+    <span class="forum-icon">♧</span>
+    <span class="channel-name">introductory</span>
+    <span class="channel-description">Forum channel · Browse individual introduction posts</span>
+  </header>
+  <main>
+    <div class="toolbar">
+      <label class="search"><span>⌕</span><input id="threadSearch" type="search" placeholder="Search posts…" autocomplete="off"></label>
+      <button class="new-post" type="button" disabled>● New Post</button>
+    </div>
+    <div class="sort">↕ <span>Newest posts</span>⌄</div>
+    <section id="threadList" aria-label="Introduction posts"></section>
+  </main>
+  <script>
+    const threads = [
+      ['1495117109003288717','Uzi_Zizis Into!! _33'],['1456877744729231533','INTROOOO'],['1442197322611298375','Intro ig'],['1430303528374501447','My introduction'],['1360024015099400372','My introduction'],['1348274378164535407','Introduction.'],['1347592346820415538','INTRODUCING HEEHEHEHHE'],['1310959660815089785','Introducing mee'],['1308336961915977780','Cutesy Intro!'],['1300845313673924639','howdy friendos!'],['1292880494060507269','Hallo Leute'],['1287530233964138516','Hey there!'],['1287474843889041441','Intro'],['1287470599224168478','Noobsons Totally Amazing Intro'],['1281995621485514872','HEY EVERY!!'],['1280250343778680906','Greetings'],['1276552273547366500',"jade's cool intro"],['1276539707450195968','Howdy!'],['1276297972002586756','hi'],['1276206015288971314','Yo I’m TheHillster.'],['1275891382342651935','Ello'],['1275866112017301578','Me'],['1275646976318504992','Introduction'],['1274912776816427099','Hi..'],['1272549276630908968','About Me'],['1272430107017084970','nefarious N'],['1272168470959751219','Drew’s Introduction'],['1271113316953100410','About Me'],['1270961634189246496','I'],['1270145506026197165','Ello, am Cyn!'],['1270006775302717440','introduction'],['1270002270595059794','introduction'],['1269676741606113321',"Arttoffee_BloodDoodle's Intro"],['1268474306719912017','Aysor'],['1266242951026049116','About me'],['1262398333998338088','warning on the triggers'],['1261312519146967090','Coesta about me ig'],['1260290224211366011','Symphonic About Me'],['1259708363114283008','Hello!'],['1258918201291571261','Hernán Cortés — About Me'],['1258756435349864529','HAIIII!!!!!! joined the server'],['1258274928541700190','Cheezie has joined the server'],['1257785512203259984','kinda forgot to do this..'],['1257748243354484887','Me'],['1257141417000828980','im too late for this.'],['1257123392478253076','Hi! Heres some stuff on me!'],['1256246413965398016','About me!'],['1256013177020481577','Abt me'],['1255729111163207701','my intro'],['1255679756616208466','i']
+    ];
+    const list = document.getElementById('threadList');
+    const dateFor = id => new Date(Number((BigInt(id) >> 22n) + 1420070400000n)).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    function render(query = '') {
+      list.replaceChildren();
+      threads.filter(([, title]) => title.toLowerCase().includes(query.toLowerCase())).forEach(([id, title]) => {
+        const card = document.createElement('button');
+        card.className = 'thread-card';
+        card.type = 'button';
+        card.innerHTML = '<strong></strong><span class="thread-meta">💬 Archived thread · ' + dateFor(id) + '</span>';
+        card.querySelector('strong').textContent = title;
+        card.addEventListener('click', () => { location.href = id === '1262398333998338088' ? '-IEE60~1.HTM' : 'intro-threads/' + id + '.html'; });
+        list.append(card);
+      });
+    }
+    document.getElementById('threadSearch').addEventListener('input', event => render(event.target.value));
+    render();
+  </script>
+</body>
+</html>
